@@ -19,12 +19,12 @@ Alle Methoden sind mit Beispielen über die Schaltfläche **„📘 API-Beschrei
 Eine Vorlage wird per **Name** angegeben, wie im Bereich «Vorlagen». Eine Anfrage `POST /api/messages` enthält immer vier Felder:
 
 - `channel` — der Kanal: `whatsapp`;
-- `from` — Ihre Absendernummer in beliebiger Form, z. B. `+7 701 327 08 71`;
+- `from` — Ihre Absendernummer in beliebiger Form, z. B. `+7 701 *** ** **`;
 - `template_name` — der Vorlagenname, z. B. `kod_na_saite`;
 - `language` — die Vorlagensprache, z. B. `ru`.
 
 ```json
-{ "channel": "whatsapp", "from": "+7 701 327 08 71", "phone": "+77011234567", "template_name": "kod_na_saite", "language": "ru", "params": ["4821"] }
+{ "channel": "whatsapp", "from": "+7 701 *** ** **", "phone": "+77011234567", "template_name": "kod_na_saite", "language": "ru", "params": ["4821"] }
 ```
 
 Fehlt ein Feld, nennt die API genau welches. Hat die Nummer keine Vorlage mit diesem Namen oder dieser Sprache, listet die Antwort die vorhandenen Sprachen auf. Kampagnen über die API (`POST /api/broadcasts`) geben die Vorlage genauso an.
@@ -38,7 +38,7 @@ Ein Bild, Dokument, Video oder Audio muss nicht vorab hochgeladen werden: Sie k�
 3. Die Bildunterschrift ist das optionale Feld `caption`. Der Dokumentname wird aus dem Link übernommen; einen eigenen Namen können Sie in `filename` und den Dateityp in `mime` übergeben.
 
 ```json
-{ "channel": "whatsapp", "from": "+7 701 327 08 71", "phone": "+77011234567", "media_url": "https://shop.kz/files/check-1024.pdf", "caption": "Ihr Beleg" }
+{ "channel": "whatsapp", "from": "+7 701 *** ** **", "phone": "+77011234567", "media_url": "https://shop.kz/files/check-1024.pdf", "caption": "Ihr Beleg" }
 ```
 
 Konnte die Datei nicht heruntergeladen werden, wird die Nachricht nicht gesendet und nicht berechnet; die Antwort enthält einen verständlichen Grund und seinen Code im Feld `code`:
@@ -113,7 +113,7 @@ Eine Vorlagennachricht über die API kann eine Kaskade haben: Wird WhatsApp nich
 - `aitu_template` und `aitu_params` — Name der Aitu-Vorlage und Variablenwerte, wenn die Kette Aitu enthält.
 
 ```json
-{ "channel": "whatsapp", "from": "+7 701 327 08 71", "phone": "+77011234567", "template_name": "sale_weekend", "language": "ru", "cascade": "Акции", "sms_text": "{имя}, скидка 20% до воскресенья!" }
+{ "channel": "whatsapp", "from": "+7 701 *** ** **", "phone": "+77011234567", "template_name": "sale_weekend", "language": "ru", "cascade": "Акции", "sms_text": "{имя}, скидка 20% до воскресенья!" }
 ```
 
 Die Antwort enthält `cascade.id`, die Kaskadennummer. Bei welchem Schritt sie ist: `GET /api/cascade-runs/{id}`. Das Ergebnis kommt mit dem Webhook „Kaskade beendet“ (`cascade.finished`): bei welchem Schritt und in welchem Kanal zugestellt oder nicht. Ist für einen Schritt nichts festgelegt (kein `sms_text`), wird er übersprungen.

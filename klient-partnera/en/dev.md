@@ -19,12 +19,12 @@ Messages sent via the API appear in **Message log** under **API**, with status a
 A template is specified by its **name**, as in the «Templates» section. A `POST /api/messages` request always has four fields:
 
 - `channel` — the channel: `whatsapp`;
-- `from` — your sender number in any format, for example `+7 701 327 08 71`;
+- `from` — your sender number in any format, for example `+7 701 *** ** **`;
 - `template_name` — the template name, for example `kod_na_saite`;
 - `language` — the template language, for example `ru`.
 
 ```json
-{ "channel": "whatsapp", "from": "+7 701 327 08 71", "phone": "+77011234567", "template_name": "kod_na_saite", "language": "ru", "params": ["4821"] }
+{ "channel": "whatsapp", "from": "+7 701 *** ** **", "phone": "+77011234567", "template_name": "kod_na_saite", "language": "ru", "params": ["4821"] }
 ```
 
 If a field is missing, the API tells you which one. If the number has no template with this name or language, the response lists the languages that exist. Broadcasts via the API (`POST /api/broadcasts`) specify the template the same way.
@@ -38,7 +38,7 @@ You don't have to upload an image, document, video or audio in advance: you can 
 3. The caption under the file is the optional `caption` field. The document name is taken from the link; you can pass your own name in `filename` and the file type in `mime`.
 
 ```json
-{ "channel": "whatsapp", "from": "+7 701 327 08 71", "phone": "+77011234567", "media_url": "https://shop.kz/files/check-1024.pdf", "caption": "Your receipt" }
+{ "channel": "whatsapp", "from": "+7 701 *** ** **", "phone": "+77011234567", "media_url": "https://shop.kz/files/check-1024.pdf", "caption": "Your receipt" }
 ```
 
 If the file could not be downloaded, the message is not sent and not charged, and the response has a clear reason with its code in the `code` field:
@@ -113,7 +113,7 @@ A template message sent via the API can have a cascade: if WhatsApp is not deliv
 - `aitu_template` and `aitu_params` — the Aitu template name and variable values, if the chain has Aitu.
 
 ```json
-{ "channel": "whatsapp", "from": "+7 701 327 08 71", "phone": "+77011234567", "template_name": "sale_weekend", "language": "ru", "cascade": "Акции", "sms_text": "{имя}, скидка 20% до воскресенья!" }
+{ "channel": "whatsapp", "from": "+7 701 *** ** **", "phone": "+77011234567", "template_name": "sale_weekend", "language": "ru", "cascade": "Акции", "sms_text": "{имя}, скидка 20% до воскресенья!" }
 ```
 
 The response contains `cascade.id`, the cascade number. To see which step it is on: `GET /api/cascade-runs/{id}`. The result arrives with the “Cascade finished” webhook (`cascade.finished`): at which step and in which channel it was or was not delivered. If nothing is set for a step (no `sms_text`), the step is skipped.
